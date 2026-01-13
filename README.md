@@ -12,8 +12,16 @@ The goal of this repository is to demonstrate the full capabilities of **JUnit 5
 
 * **Java 11+**
 * **Maven** (Build & Dependency Management)
-* **JUnit 5 (Jupiter)** (Core Testing Framework)
-* **Mockito** (Mocking Framework)
+
+### Core Dependencies
+* **JUnit Jupiter (v5.10.2)**: The primary testing framework.
+* **Mockito Core (v5.7.0)**: Used for creating mocks and stubs.
+* **Mockito JUnit Jupiter (v5.7.0)**: Integration for using Mockito annotations with JUnit 5.
+
+### Build Plugins
+* **Maven Compiler Plugin (v3.12.1)**: Configured for Java 21 compatibility.
+* **Maven Surefire Plugin (v3.2.5)**: Used for executing unit tests. Configured with `-XX:+EnableDynamicAgentLoading` to support Mockito's modern mocking features.
+* **Maven Failsafe Plugin (v3.2.5)**: Configured for running integration tests and verifying the build.
 
 ---
 
@@ -49,7 +57,12 @@ The project includes **16 test classes**, each focusing on a specific testing ca
 | **`preparingCode/TestableCodeTest`** | Testing code specifically refactored for testability. |
 ---
 
+### 📊 Resources (`src/test/resources`)
+* **`details.csv`**: External data for `@CsvFileSource` tests.
+* **`junit-platform.properties`**: Configuration for parallel execution and stdout capture.
 ##  Key Testing Concepts Covered
+
+---
 
 ### 1. JUnit 5 Lifecycle & Basics
 * **Lifecycle Hooks**: Efficient use of `@BeforeEach`, `@AfterEach`, `@BeforeAll`, and `@AfterAll`.
@@ -73,9 +86,28 @@ The project includes **16 test classes**, each focusing on a specific testing ca
 
 ---
 
-## 💻 How to Run
+##  How to Run
 
 To execute the entire test suite, use the following Maven command:
 
 ```bash
 mvn clean test
+```
+
+Run a specific test class:
+
+```bash
+mvn -Dtest=BankAccountParameterizedTestTest test
+```
+
+---
+
+## Configuration
+
+The junit-platform.properties file enables advanced engine features:
+
+```bash
+junit.jupiter.execution.parallel.enabled = true
+junit.jupiter.execution.parallel.mode.default = concurrent
+junit.platform.output.capture.stdout = true
+```
