@@ -57,7 +57,7 @@ The project includes **16 test classes**, each focusing on a specific testing ca
 | **`preparingCode/TestableCodeTest`** | Testing code specifically refactored for testability. |
 ---
 
-### 📊 Resources (`src/test/resources`)
+### Resources (`src/test/resources`)
 * **`details.csv`**: External data for `@CsvFileSource` tests.
 * **`junit-platform.properties`**: Configuration for parallel execution and stdout capture.
 ##  Key Testing Concepts Covered
